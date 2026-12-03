@@ -1,0 +1,81 @@
+{% extends "base.html" %}
+{% block title %}Detection results · Smart Surveillance{% endblock %}
+{% block body %}
+<div class="dashboard-shell">
+  <aside class="sidebar">
+    <a class="brand" href="{{ url_for('dashboard') }}"><span class="brand-mark">S</span> SENTINEL<span class="brand-light">/VISION</span></a>
+    <div class="sidebar-label">WORKSPACE</div>
+    <a class="nav-item nav-active" href="{{ url_for('dashboard') }}"><span class="nav-icon">◫</span> Detection results</a>
+    <div class="sidebar-bottom">
+      <div class="user-chip"><span class="avatar">{{ session.get("user_name", "U")[:1]|upper }}</span><span class="user-copy"><strong>{{ session.get("user_name") }}</strong><small>Personal workspace</small></span></div>
+      <form method="post" action="{{ url_for('logout') }}">
+        <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+        <button class="logout-button" type="submit">↗ <span>Sign out</span></button>
+      </form>
+    </div>
+  </aside>
+  <main class="dashboard-main">
+    <header class="topbar"><div><span class="breadcrumb">WORKSPACE</span><span class="breadcrumb-separator">/</span><span>Detection results</span></div><div class="live-status"><span class="status-dot"></span> DETECTION READY</div></header>
+    <section class="dashboard-content">
+      <div class="welcome-row">
+        <div>
+          <div class="eyebrow">YOUR OVERVIEW</div>
+          <h1>Detection results<span class="accent">.</span></h1>
+          <p class="muted">Analyze an image and your results will appear here.</p>
+        </div>
+        <div class="overview-mark">SV<span> / 01</span></div>
+      </div>
+
+      <div class="stats-grid">
+        <article class="stat-card"><span class="stat-label">IMAGES ANALYZED</span><strong>{{ analysis_count }}</strong><span class="stat-caption">Saved in your workspace</span></article>
+        <article class="stat-card"><span class="stat-label">OBJECTS DETECTED</span><strong>{{ total_detections }}</strong><span class="stat-caption">Across all your images</span></article>
+        <article class="stat-card"><span class="stat-label">OBJECT CLASSES</span><strong>{{ class_count }}</strong><span class="stat-caption">Unique classes identified</span></article>
+      </div>
+
+      <section class="upload-card">
+        <div class="upload-copy"><div class="eyebrow">NEW ANALYSIS</div><h2>Put an image in focus</h2><p class="muted">Upload a JPG, PNG, or other supported image. Maximum file size: 10 MB.</p></div>
+        <form class="upload-form" method="post" action="{{ url_for('analyze') }}" enctype="multipart/form-data">
+          <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+          <label class="file-picker" for="image"><span class="upload-symbol">↑</span><span><strong>Choose an image</strong><small id="file-name">JPG, PNG, WEBP · UP TO 10 MB</small></span></label>
+          <input class="visually-hidden" id="image" name="image" type="file" accept="image/*" required>
+          <button class="button button-primary" type="submit">Analyze image <span aria-hidden="true">→</span></button>
+        </form>
+      </section>
+
+      <div class="section-heading"><div><div class="eyebrow">YOUR LIBRARY</div><h2>Recent analyses</h2></div><span class="result-count">{{ analysis_count }} {% if analysis_count == 1 %}RESULT{% else %}RESULTS{% endif %}</span></div>
+      {% if analyses %}
+        <div class="results-grid">
+          {% for analysis in analyses %}
+            <article class="result-card">
+              <a class="result-image-wrap" href="{{ url_for('result_image', filename=analysis.result_image) }}" target="_blank" rel="noopener">
+                <img src="{{ url_for('result_image', filename=analysis.result_image) }}" alt="Analyzed image: {{ analysis.source_name }}">
+                <span class="image-badge">{{ analysis.detections|length }} DETECTED</span>
+              </a>
+              <div class="result-card-body">
+                <div class="result-title-row"><h3 title="{{ analysis.source_name }}">{{ analysis.source_name }}</h3><span class="result-date">{{ analysis.created_at }}</span></div>
+                {% if analysis.detections %}
+                  <div class="detection-list">
+                    {% for detection in analysis.detections %}
+                      <div class="detection-row"><span class="class-pill"><i></i>{{ detection.class_name }}</span><span class="confidence">{{ "%.0f"|format(detection.confidence * 100) }}% confidence</span></div>
+                    {% endfor %}
+                  </div>
+                {% else %}
+                  <p class="no-detections">No objects detected in this image.</p>
+                {% endif %}
+              </div>
+            </article>
+          {% endfor %}
+        </div>
+      {% else %}
+        <div class="empty-state"><div class="empty-icon">◎</div><h3>No analyses yet</h3><p>Your first image analysis and its annotated results will show up here.</p></div>
+      {% endif %}
+      <footer class="dashboard-footer"><span>SENTINEL / VISION</span><span>PRIVATE BY DESIGN</span></footer>
+    </section>
+  </main>
+</div>
+<script>
+  document.getElementById("image").addEventListener("change", function () {
+    document.getElementById("file-name").textContent = this.files.length ? this.files[0].name : "JPG, PNG, WEBP · UP TO 10 MB";
+  });
+</script>
+{% endblock %}

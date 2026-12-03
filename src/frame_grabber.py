@@ -98,7 +98,7 @@ class FrameGrabber:
                 logger.warning("Failed to read frame from video source")
                 time.sleep(0.01)  # Prevent busy waiting
     
-    def get_frame(self) -> Tuple[bool, Optional]:
+    def get_frame(self) -> Tuple[bool, Optional[object]]:
         """
         Get the latest frame from the buffer
         

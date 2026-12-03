@@ -65,6 +65,17 @@ python -c "import cv2; import torch; import PyQt5; print('All dependencies insta
 
 ## First Run
 
+### Web Dashboard
+
+To use the browser-based results dashboard, install the project dependencies and start the Flask app:
+
+```bash
+pip install -r requirements.txt
+python web_app.py
+```
+
+Then open `http://127.0.0.1:5000`, create an account, and upload an image to view its annotated detections. Results are saved in the local SQLite database and `instance/uploads/`. Configure `SESSION_SECRET` to a long, random value before deploying; the built-in Flask server is intended for local development, not public production hosting.
+
 ### Option 1: GUI Interface (Recommended for First-Time Users)
 
 ```bash

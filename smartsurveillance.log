@@ -113,3 +113,12 @@
 2026-02-20 20:02:33,564 - src.object_detector - INFO - YOLOv8 model loaded successfully
 2026-02-20 20:02:45,286 - gui_app - INFO - Detection stopped
 2026-02-20 20:03:00,562 - gui_app - INFO - Starting detection from source: 0
+2026-12-03 17:15:52,275 - __main__ - INFO - Starting SmartSurveillance GUI...
+2026-12-03 17:15:52,468 - gui_app - INFO - SmartSurveillance GUI started
+2026-12-03 17:16:01,284 - gui_app - INFO - Starting detection from source: 0
+2026-12-03 17:16:05,475 - src.object_detector - INFO - Loading YOLOv8 model: yolov8n.pt
+2026-12-03 17:16:05,583 - src.object_detector - INFO - YOLOv8 model loaded successfully
+2026-12-03 17:16:39,152 - gui_app - INFO - Detection stopped
+2026-12-03 17:18:55,695 - gui_app - INFO - Starting detection from source: 0
+2026-12-03 17:19:14,375 - gui_app - INFO - Detection stopped
+2026-12-03 17:20:06,948 - gui_app - INFO - Detection stopped

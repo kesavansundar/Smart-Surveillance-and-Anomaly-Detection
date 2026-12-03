@@ -113,6 +113,24 @@ For headless/CLI usage:
 python console_example.py
 ```
 
+### Web Dashboard
+
+The web dashboard lets users register, sign in, upload an image for detection, and review their annotated results and detection confidence scores:
+
+```bash
+pip install -r requirements.txt
+python web_app.py
+```
+
+Open `http://127.0.0.1:5000` in a browser. The app creates its SQLite database and private result-image directory under `instance/` on first run. Set a persistent session signing key before starting the server:
+
+```powershell
+$env:SESSION_SECRET = "replace-with-a-long-random-secret"
+python web_app.py
+```
+
+SQLite is the default and is a good fit for a single-instance deployment or local development. For a production deployment with multiple app workers, concurrent users, and managed backups, PostgreSQL is the recommended database. The included web app currently uses SQLite; PostgreSQL would require switching the database adapter/schema configuration.
+
 ## Configuration
 
 Edit `config.json` to customize system behavior:

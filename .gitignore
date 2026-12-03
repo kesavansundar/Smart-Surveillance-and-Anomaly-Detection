@@ -42,3 +42,4 @@ htmlcov/
 # Misc
 .env
 .env.local
+instance/
